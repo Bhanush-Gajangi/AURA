@@ -1,19 +1,24 @@
 from fastapi import FastAPI
 
+from backend.config.settings import settings
+
 app = FastAPI(
-    title="AURA API",
-    version="0.1.0"
+    title=settings.PROJECT_NAME,
+    version=settings.VERSION,
 )
+
 
 @app.get("/")
 async def root():
     return {
-        "project": "AURA",
-        "status": "Running"
+        "project": settings.PROJECT_NAME,
+        "version": settings.VERSION,
+        "status": "Running 🚀",
     }
+
 
 @app.get("/health")
 async def health():
     return {
-        "status": "healthy"
-    }# FastAPI application entry point for AURA.
+        "status": "healthy",
+    }
